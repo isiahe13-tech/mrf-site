@@ -833,3 +833,17 @@ V15.1 (July 22, 2026) - THE SYSTEM WIRES ITSELF TOGETHER
 - Integrity: prior "Kim Sonnier-Wimberly = LHCC CEO" note flagged
   UNVERIFIED (no public source); demo-discipline note added (roles
   in the room, DEMO account in the map, never screen-share live).
+
+V15.2 (July 23, 2026) - FIT-TO-BUDGET in the Pilot Builder
+- New input on the Pilot tab: "Plan budget ($) - size the pilot to
+  the wallet" + "Fit pilot to this budget" button. Sizes the COHORT
+  backward from the buyer's real money: members = budget / (weeks x
+  meals x cost/meal x (1+overhead)), sets the members field, rebuilds
+  the pilot, and prints the buyer line ("You already proved the
+  budget exists - I sized the program to fit inside it") with total,
+  % of budget used, and headroom.
+- Honest edges: prompts when budget/settings are missing; refuses
+  when the budget cannot cover one member (with the fix suggestions).
+- Verified: $400,000 at 12wk x 10 meals x $11.15 + 2% = 293 members
+  ($399,875; independent math check passed). Placeholder cites the
+  real Louisiana $400K community-food precedent.

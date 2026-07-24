@@ -469,6 +469,11 @@
         <div><label>Annual attributable cost / member</label><input id="pilotAnnualCost" type="number" min="0"></div>
         <div><label>Avoided-event benchmark ($; HCUP 2022 Medicaid avg stay ≈ $14,550)</label><input id="pilotEventCost" type="number" min="0" value="14550"></div>
       </div>
+      <div class="grid two">
+        <div><label>Plan budget ($) — size the pilot to the wallet</label><input id="pilotBudget" type="number" min="0" step="1000" placeholder="e.g., 400000 (a real LA community-food precedent)"></div>
+        <div><label>&nbsp;</label><button id="fitBudget" class="ghost wide">Fit pilot to this budget</button></div>
+      </div>
+      <div id="fitBudgetNote" class="callout" style="display:none"></div>
       <div id="pilotEconomicsSummary" class="callout"></div><div id="pilotCaseStatus" class="callout"></div>
       <label>Geography / delivery area</label><input id="pilotGeo" placeholder="Regional proof market">
       <label>Known account trigger</label><textarea id="pilotTrigger" placeholder="Quality gap, avoidable utilization, state priority, executive sponsor, RFP..."></textarea>
@@ -992,9 +997,9 @@
 </main>
 
 <footer><div class="wrap">Medicaid Market Intelligence & AE Enablement Engine · Standalone local edition · Data stays in this browser unless exported.</div></footer>
-<script src="regwatch_data.js?v=15"></script>
-<script src="v15_data.js?v=15"></script>
-<script src="data.js?v=15"></script>
-<script src="app.js?v=15"></script>
+<script src="regwatch_data.js?v=15.2"></script>
+<script src="v15_data.js?v=15.2"></script>
+<script src="data.js?v=15.2"></script>
+<script src="app.js?v=15.2"></script>
 </body>
 </html>

@@ -523,6 +523,24 @@ Public burden and savings inputs are starter assumptions. Replace them with paye
   $("pilotOutput").textContent=currentPilot;
 }
 $("buildPilot").addEventListener("click",buildPilot);
+// v15.2 — Fit-to-Budget: size the cohort backward from the buyer's wallet
+function fitToBudget(){
+  const budget=+$("pilotBudget").value||0;
+  const weeks=+$("pilotWeeks").value||0, meals=+$("pilotMeals").value||0;
+  const cost=+$("pilotMealCost").value||0, oh=(+$("pilotOverhead").value||0)/100;
+  const note=$("fitBudgetNote"); note.style.display="block";
+  if(budget<=0){ note.className="callout amber"; note.innerHTML="<b>Enter the plan's budget first.</b> Real anchor: a Louisiana plan committed $400,000 to community food this year — discretionary money like that is what version-one pilots run on."; return; }
+  if(weeks<=0||meals<=0||cost<=0){ note.className="callout amber"; note.innerHTML="<b>Set weeks, meals/week and cost/meal first</b> (pick a state preset or enter them manually) — then fit."; return; }
+  const perMember=weeks*meals*cost*(1+oh);
+  const members=Math.floor(budget/perMember);
+  if(members<1){ note.className="callout amber"; note.innerHTML=`<b>This budget doesn't cover one member at these settings</b> ($${perMember.toLocaleString(undefined,{maximumFractionDigits:0})}/member for ${weeks} weeks). Shorten the pilot, reduce meals/week, or revisit the price.`; return; }
+  $("pilotSize").value=members;
+  const total=members*perMember, headroom=budget-total, pct=Math.round(total/budget*100);
+  note.className="callout";
+  note.innerHTML=`<b>Sized to the wallet:</b> $${budget.toLocaleString()} funds <b>${members.toLocaleString()} members</b> × ${weeks} weeks × ${meals} meals/week ≈ <b>$${total.toLocaleString(undefined,{maximumFractionDigits:0})}</b> (${pct}% of budget; $${headroom.toLocaleString(undefined,{maximumFractionDigits:0})} headroom for outreach/implementation). Buyer line: "You already proved the budget exists — I sized the program to fit inside it." Trade cohort size for duration by changing weeks and re-fitting.`;
+  buildPilot();
+}
+if($("fitBudget")) $("fitBudget").addEventListener("click",fitToBudget);
 $("savePilot").addEventListener("click",()=>{buildPilot();const e=pilotEconomics();saveItem("pilots",{type:"Pilot design",state:$("pilotState").value,cohort:$("pilotCohort").value,program:e.program,gross:e.gross,net:e.net,roi:e.roi,text:currentPilot});alert("Pilot saved.");});
 $("copyPilot").addEventListener("click",()=>copyText(currentPilot||$("pilotOutput").textContent));
 $("downloadPilot").addEventListener("click",()=>download("Medicaid_Pilot_Design.txt",currentPilot||$("pilotOutput").textContent));
